@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TradeSense AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      width: 280px;
+      background: #0a0b12;
+      color: #e0e6f0;
+      font-family: 'Sora', sans-serif;
+    }
+    .header {
+      background: rgba(0,255,136,0.05);
+      border-bottom: 1px solid rgba(0,255,136,0.12);
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #00c97a, #00ff88);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(0,255,136,0.3);
+    }
+    .logo-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .logo-ai { color: #00ff88; }
+    .logo-sub { font-size: 9px; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; text-transform: uppercase; }
+    .badge { margin-left: auto; background: rgba(0,255,136,0.1); color: #00ff88; font-size: 9px; padding: 3px 8px; border-radius: 10px; border: 1px solid rgba(0,255,136,0.25); font-family: 'JetBrains Mono', monospace; }
+
+    .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    .status-card {
+      background: rgba(0,255,136,0.04);
+      border: 1px solid rgba(0,255,136,0.15);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #00ff88;
+      box-shadow: 0 0 8px #00ff88;
+      animation: blink 1.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    .status-text { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    .status-text strong { color: #00ff88; }
+
+    .section-title { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.25); }
+
+    .settings-grid { display: flex; flex-direction: column; gap: 8px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; }
+    .setting-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+    .tg { display: flex; gap: 4px; }
+    .tg-btn {
+      padding: 4px 10px; border-radius: 5px; font-size: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4);
+      transition: all 0.15s;
+    }
+    .tg-btn.active { background: rgba(0,255,136,0.15); color: #00ff88; border-color: rgba(0,255,136,0.4); }
+
+    .open-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #00c97a, #00ff88);
+      color: #000; border: none; border-radius: 9px;
+      padding: 11px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 0 20px rgba(0,255,136,0.25);
+      font-family: 'Sora', sans-serif;
+    }
+    .open-btn:hover { box-shadow: 0 4px 20px rgba(0,255,136,0.4); transform: translateY(-1px); }
+
+    .footer { padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 9px; color: rgba(255,255,255,0.2); text-align: center; letter-spacing: 0.5px; }
+
+    .disclaimer {
+      font-size: 9px; color: rgba(255,255,255,0.2);
+      background: rgba(255,200,50,0.04);
+      border: 1px solid rgba(255,200,50,0.1);
+      border-radius: 7px; padding: 8px 10px; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <div class="logo-title">TradeSense <span class="logo-ai">AI</span></div>
+      <div class="logo-sub">Smart Assistant</div>
+    </div>
+    <div class="badge">v1.0</div>
+  </div>
+
+  <div class="body">
+    <div class="status-card">
+      <div class="status-dot"></div>
+      <div class="status-text">
+        Open a <strong>TradingView chart</strong> to activate the panel. It will appear on the right side of your chart.
+      </div>
+    </div>
+
+    <div class="section-title">Quick Settings</div>
+    <div class="settings-grid">
+      <div class="setting-row">
+        <span class="setting-label">Mode</span>
+        <div class="tg" id="mode-tg">
+          <button class="tg-btn active" data-val="scalping">Scalping</button>
+          <button class="tg-btn" data-val="swing">Swing</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Risk</span>
+        <div class="tg" id="risk-tg">
+          <button class="tg-btn" data-val="low">Low</button>
+          <button class="tg-btn active" data-val="medium">Med</button>
+          <button class="tg-btn" data-val="high">High</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="open-btn" id="open-tv-btn">
+      ⚡ &nbsp;Open TradingView
+    </button>
+
+    <div class="disclaimer">
+      ⚠️ TradeSense AI provides analysis for educational purposes only. Not financial advice. Always manage your own risk.
+    </div>
+  </div>
+
+  <div class="footer">TradeSense AI · Not financial advice</div>
+  <script src="popup.js"></script>
+</body>
+</html>

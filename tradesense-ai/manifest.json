@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "TradeSense AI",
+  "version": "1.0",
+  "description": "Smart TradingView assistant — bias, entry zones, SL/TP, and AI insights.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.tradingview.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tradingview.com/chart/*"],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
